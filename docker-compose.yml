@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # Uncomment to use an API key instead of the mounted session:
+      # - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    volumes:
+      # Mount your local Claude auth into the container
+      - ${USERPROFILE}/.claude:/root/.claude:ro
+      # Persist generated markdown files on the host
+      - ./output:/app/output
